@@ -28,6 +28,7 @@ sqlCriacaoResultados = """
 CREATE TABLE IF NOT EXISTS tabelaResultados(
 idResultado INTEGER PRIMARY KEY AUTOINCREMENT,
 nomeAluno TEXT,
+cursoAluno TEXT,
 quantidadeAcertos INTEGER
 )
 """
@@ -167,14 +168,32 @@ campoNome = tela.Entry(
 
 campoNome.pack(side="left")
 
+frameCurso = tela.Frame(janelaPrincipal)
+frameCurso.pack(pady=8)
+
+textoCurso = tela.Label(frameCurso, text="Selecione o curso:       ")
+textoCurso.pack(side="left")
+
+listaCursos = [
+    "Análise e Desenvolvimento de Sistemas",
+    "Ciência da Computação",
+    "Engenharia de Software",
+    "Sistemas de Informação",
+    "Redes de Computadores",
+]
+
+variaveiCurso = tela.StringVar()
+variaveiCurso.set(listaCursos[0])
+
+campoCurso = tela.OptionMenu(frameCurso, variaveiCurso, *listaCursos)
+campoCurso.config(width=38)
+campoCurso.pack(side="left")
 
 sqlBuscaQuestoes = "SELECT * FROM tabelaQuestoes"
 
 cursorBanco.execute(sqlBuscaQuestoes)
 
 listaCompletaQuestoes = cursorBanco.fetchall()
-
-
 
 listaQuestoesSelecionadas = []
 
@@ -270,6 +289,7 @@ for questaoBanco in listaQuestoesSelecionadas:
 def funcaoCorrigirProva():
 
     nomeDigitado = campoNome.get()
+    cursoSelecionado = variaveiCurso.get()
 
     nomeEstaVazio = False
 
@@ -319,6 +339,7 @@ def funcaoCorrigirProva():
 
         dadosSalvar = (
             nomeDigitado,
+            cursoSelecionado,
             totalAcertos
         )
 
@@ -332,6 +353,9 @@ def funcaoCorrigirProva():
         mensagemFinal = (
             "Aluno: "
             + nomeDigitado
+            + "\n"
+            + "Curso: "
+            + cursoSelecionado
             + "\n"
             + "Quantidade de acertos: "
             + str(totalAcertos)
