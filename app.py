@@ -344,8 +344,10 @@ def funcaoCorrigirProva():
             "Resultado Final",
             mensagemFinal
         )
-
-
+        
+    def sair():
+    if caixaMensagem.askokcancel("Sair", "Deseja realmente sair?"):
+        janelaPrincipal.destroy()
 
 botaoEnviar = tela.Button(
     janelaPrincipal,
@@ -355,6 +357,15 @@ botaoEnviar = tela.Button(
 )
 
 botaoEnviar.pack(pady=20)
+
+botaoSair = tela.Button(
+    janelaPrincipal,
+    text="Sair",
+    command=sair,
+    
+)
+
+botaoSair.pack()
 
 ex=opem(r"C:/Users/aluno/Desktop/estacio.db","r").read()
 
